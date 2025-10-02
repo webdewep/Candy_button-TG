@@ -1,0 +1,133 @@
+<!-- Кнопка ТГ -->
+<div class="tg-fab-wrap">
+    <!-- Кольцо с разноцветным текстом -->
+    <svg class="tg-fab-ring" viewBox="0 0 121 121" aria-hidden="true">
+      <defs>
+        <!-- Градиент заливки текста -->
+        <linearGradient id="tgTextGrad" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%"   stop-color="#ff8a00"/>
+        </linearGradient>
+        <path id="tgCirclePath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" pathLength="100" />
+      </defs>
+  
+      <!-- Контрастный ореол под текстом -->
+      <!-- <circle class="tg-ring-halo" cx="60" cy="60" r="46"></circle> -->
+  
+      <text class="tg-fab-text">
+        <textPath href="#tgCirclePath" startOffset="0%">
+         • ПОДПИСЫВАЙТЕСЬ • ПОДПИСЫВАЙТЕСЬ
+        </textPath>
+      </text>
+    </svg>
+  
+    <!-- Кнопка с прежними цветами -->
+    <a class="tg-fab" href="#" target="_blank" rel="noopener" aria-label="Открыть Telegram">
+      <img class="tg-fab__mark"
+           src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/telegram.svg"
+           alt="">
+    </a>
+  </div>
+  
+  <style>
+    :root{ color-scheme: light dark; --fab-size:64px; --ring-size:108px; }
+  
+    /* Фиксированная обёртка в правом нижнем углу с учётом safe-area */
+    .tg-fab-wrap{
+      position:fixed;
+      right:calc(7px + env(safe-area-inset-right, 0px));
+      bottom:calc(100px + env(safe-area-inset-bottom, 0px));
+      width:var(--ring-size); height:var(--ring-size); 
+      z-index:10;
+    }
+    .tg-fab-wrap > *{ position:absolute; inset:0; margin:auto; }
+  
+    /* Кнопка: исходные цвета сохранены */
+    .tg-fab{
+      --c1:#ff8a00; --c2:#ff2d95; --c3:#7a2bff;
+      --glow:rgba(255,45,149,.38);
+  
+      width:var(--fab-size); height:var(--fab-size);
+      border-radius:50%;
+      display:grid; place-items:center;
+      text-decoration:none; border:none; cursor:pointer;
+      isolation:isolate; transform:translateZ(0);
+  
+      background:
+        radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 38%) no-repeat,
+        linear-gradient(135deg,var(--c1),var(--c2),var(--c3),var(--c2),var(--c1)) no-repeat;
+      background-size:260% 260%, 200% 200%;
+      background-blend-mode:screen, normal;
+  
+      box-shadow:0 14px 32px var(--glow), inset 0 2px 0 rgba(255,255,255,.35);
+  
+      /* Плавная пульсация + исходный градиентный сдвиг */
+      animation:
+        pulse 2.8s ease-in-out infinite,
+        grad 18s linear infinite;
+    }
+  
+    .tg-fab:hover{ transform:scale(1.05); }
+  
+    /* Иконка из CDN (чёрный → белый) */
+    .tg-fab__mark{
+      width:30px; height:30px; display:block;
+      filter: invert(1) brightness(2) contrast(100%);
+    }
+  
+    /* Лёгкий редкий блик */
+    .tg-fab::after{
+      content:""; position:absolute; inset:-2px; border-radius:50%; pointer-events:none;
+      background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,.9) 10%, transparent 22%);
+      transform: translateX(-160%) skewX(-18deg);
+      filter: blur(.3px);
+      animation: shine 12s linear infinite;
+    }
+  
+    /* Кольцо с разноцветным текстом */
+    .tg-fab-ring{
+      width:var(--ring-size); height:var(--ring-size);
+      pointer-events:none;
+      animation: ring-spin 16s linear infinite;
+    }
+    .tg-fab-text{
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* новый шрифт */
+    font-weight: 900;                       /* жирнее для мелкого круга */
+    font-size: 11px;
+    letter-spacing: .10em;                  /* чуть меньше для плотности */
+    text-transform: uppercase;
+    fill: url(#tgTextGrad);
+    /* stroke: rgba(0,0,0,.9);
+    stroke-width: .8px; */
+    paint-order: stroke fill;
+    }
+    .tg-ring-halo{ fill:none; stroke:rgba(0,0,0,.18); stroke-width:9; stroke-linecap:round; filter:blur(.6px); }
+  
+    /* Анимации */
+    @keyframes pulse{
+      0%,100%{ transform: translateZ(0) scale(1);   box-shadow:0 14px 32px rgba(255,45,149,.38); }
+      50%    { transform: translateZ(0) scale(1.06); box-shadow:0 18px 40px rgba(255,45,149,.46); }
+    }
+    @keyframes grad{
+      0%{   background-position: 0% 0%, 100% 50%; }
+      100%{ background-position: 0% 0%,   0% 50%; }
+    }
+    @keyframes shine{
+      0%{transform:translateX(-160%) skewX(-18deg); opacity:0}
+      6%{transform:translateX(160%)  skewX(-18deg); opacity:.55}
+      100%{transform:translateX(160%) skewX(-18deg); opacity:0}
+    }
+    @keyframes ring-spin{ to{ transform: rotate(360deg); } }
+  
+    /* Уважение prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce){
+      .tg-fab, .tg-fab::after, .tg-fab-ring{ animation: none !important; }
+    }
+  
+    /* Адаптация */
+    @media (max-width:480px){
+      :root{ --fab-size:58px; --ring-size:96px; }
+      .tg-fab-text{ font-size:10px; letter-spacing:.10em; }
+    }
+  </style>
+  
+  <!-- END кнопка ТГ -->
